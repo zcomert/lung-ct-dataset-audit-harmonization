@@ -1,0 +1,61 @@
+{
+  "accuracy": 0.8787878787878788,
+  "macro_f1": 0.8960422225952738,
+  "macro_precision": 0.896696207873636,
+  "macro_recall": 0.8966049382716049,
+  "macro_auc": 0.966585515112814,
+  "per_class": {
+    "LUAD": {
+      "precision": 0.8859649122807017,
+      "sensitivity": 0.8416666666666667,
+      "specificity": 0.9097222222222222,
+      "f1": 0.8632478632478633
+    },
+    "LUSC": {
+      "precision": 0.8041237113402062,
+      "sensitivity": 0.8666666666666667,
+      "specificity": 0.8908045977011494,
+      "f1": 0.8342245989304813
+    },
+    "Normal": {
+      "precision": 1.0,
+      "sensitivity": 0.9814814814814815,
+      "specificity": 1.0,
+      "f1": 0.9906542056074766
+    }
+  },
+  "confusion_matrix": [
+    [
+      101,
+      19,
+      0
+    ],
+    [
+      12,
+      78,
+      0
+    ],
+    [
+      1,
+      0,
+      53
+    ]
+  ],
+  "n_test": 264,
+  "macro_f1_ci95": [
+    0.8601699652675731,
+    0.9258589681477832
+  ],
+  "best_val_macro_f1": 0.9818399044205496,
+  "best_epoch": 26,
+  "epochs_used": 27,
+  "training_time_sec": 194.88064622879028,
+  "config_id": "c2",
+  "arch": "efficientnet_b0",
+  "seed": 256,
+  "label_space": [
+    "LUAD",
+    "LUSC",
+    "Normal"
+  ]
+}

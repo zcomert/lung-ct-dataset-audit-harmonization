@@ -1,0 +1,61 @@
+{
+  "accuracy": 0.9878787878787879,
+  "macro_f1": 0.9751011515717397,
+  "macro_precision": 0.9895833333333334,
+  "macro_recall": 0.9629629629629629,
+  "macro_auc": 0.999109130840746,
+  "per_class": {
+    "Normal": {
+      "precision": 0.96875,
+      "sensitivity": 1.0,
+      "specificity": 0.9805825242718447,
+      "f1": 0.9841269841269841
+    },
+    "Benign": {
+      "precision": 1.0,
+      "sensitivity": 0.8888888888888888,
+      "specificity": 1.0,
+      "f1": 0.9411764705882353
+    },
+    "Malignant": {
+      "precision": 1.0,
+      "sensitivity": 1.0,
+      "specificity": 1.0,
+      "f1": 1.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      62,
+      0,
+      0
+    ],
+    [
+      2,
+      16,
+      0
+    ],
+    [
+      0,
+      0,
+      85
+    ]
+  ],
+  "n_test": 165,
+  "macro_f1_ci95": [
+    0.9309742549504914,
+    1.0
+  ],
+  "best_val_macro_f1": 0.98785151856018,
+  "best_epoch": 37,
+  "epochs_used": 38,
+  "training_time_sec": 403.0381712913513,
+  "config_id": "c3",
+  "arch": "resnet50",
+  "seed": 42,
+  "label_space": [
+    "Normal",
+    "Benign",
+    "Malignant"
+  ]
+}

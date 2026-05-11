@@ -1,0 +1,168 @@
+# cnn-experiments — merkezi konfigürasyon
+# Bu dosya tüm pipeline'ı yönetir. Veri yolları, sınıf eşlemeleri,
+# hiperparametreler, seed listesi, mimari seçenekleri burada tanımlanır.
+# Plan: ../plan-cnn-2.md  ve  ../../.claude/plans/bir-sonraki-adim-...md
+
+project:
+  root: "c:/Users/zafer/ip-one-enhancing/ip-one-enhancing"
+  cnn_experiments_dir: "cnn-experiments"
+
+# -----------------------------------------------------------------------------
+# Veri kaynakları
+# -----------------------------------------------------------------------------
+# Her dataset için kanonik etiket haritası. Native split'lerin train/valid
+# klasörleri TNM-suffixed isimler kullanırken test klasörleri sade histoloji
+# kullanıyor. Her iki form da aynı kanonik etikete eşleniyor.
+datasets:
+  chest_ct_scan:
+    root: "ip-1-kalite-analizi/datasets/chest-ct-scan"
+    has_native_split: true
+    native_splits: { train: "train", valid: "valid", test: "test" }
+    canonical_map:
+      adenocarcinoma: LUAD
+      adenocarcinoma_left.lower.lobe_T2_N0_M0_Ib: LUAD
+      squamous.cell.carcinoma: LUSC
+      squamous.cell.carcinoma_left.hilum_T1_N2_M0_IIIa: LUSC
+      large.cell.carcinoma: LCLC
+      large.cell.carcinoma_left.hilum_T2_N2_M0_IIIa: LCLC
+      normal: Normal
+
+  kaggle_ct:
+    root: "ip-1-kalite-analizi/datasets/kaggle-ct"
+    has_native_split: true
+    native_splits: { train: "train", valid: "valid", test: "test" }
+    canonical_map:
+      adenocarcinoma: LUAD
+      adenocarcinoma_left.lower.lobe_T2_N0_M0_Ib: LUAD
+      squamous.cell.carcinoma: LUSC
+      squamous.cell.carcinoma_left.hilum_T1_N2_M0_IIIa: LUSC
+      normal: Normal
+
+  iq_othnccd:
+    root: "ip-1-kalite-analizi/datasets/iq-othnccd"
+    has_native_split: false
+    canonical_map:
+      "Normal cases": Normal
+      "Benign cases": Benign
+      "Malignant cases": Malignant
+
+  lung_cancer:
+    root: "ip-1-kalite-analizi/datasets/lung-cancer"
+    has_native_split: false
+    canonical_map:
+      adenocarcinoma: LUAD
+      squamous cell carcinoma: LUSC
+      large cell carcinoma: LCLC
+      "Normal cases": Normal
+      "Benign cases": Benign
+
+  harmonized:
+    root: "ip-1-kalite-analizi/harmonized-dataset"
+    has_native_split: true
+    native_splits: { train: "train", valid: "valid", test: "test" }
+    manifest_csv: "ip-1-kalite-analizi/harmonized-dataset/harmonized_manifest.csv"
+    canonical_map:
+      LUAD: LUAD
+      LUSC: LUSC
+      LCLC: LCLC
+      Normal: Normal
+
+# -----------------------------------------------------------------------------
+# 5 deney konfigürasyonu (plan-cnn-2.md §3.1)
+# -----------------------------------------------------------------------------
+configs:
+  - id: c1
+    name: chest-ct-scan-native
+    dataset: chest_ct_scan
+    use_native_split: true
+    label_space: [LUAD, LUSC, LCLC, Normal]
+
+  - id: c2
+    name: kaggle-ct-native
+    dataset: kaggle_ct
+    use_native_split: true
+    label_space: [LUAD, LUSC, Normal]
+
+  - id: c3
+    name: iq-othnccd-stratified
+    dataset: iq_othnccd
+    use_native_split: false
+    split_ratios: [0.70, 0.15, 0.15]
+    label_space: [Normal, Benign, Malignant]
+
+  - id: c4
+    name: lung-cancer-stratified
+    dataset: lung_cancer
+    use_native_split: false
+    split_ratios: [0.70, 0.15, 0.15]
+    label_space: [LUAD, LUSC, LCLC, Normal, Benign]
+
+  - id: c5
+    name: harmonized
+    dataset: harmonized
+    use_native_split: true
+    label_space: [LUAD, LUSC, LCLC, Normal]
+
+# -----------------------------------------------------------------------------
+# Mimariler (timm isimleri)
+# -----------------------------------------------------------------------------
+architectures:
+  - resnet50
+  - efficientnet_b0
+  - densenet121
+
+# -----------------------------------------------------------------------------
+# 5 sabit seed (plan-cnn-2.md §10.1)
+# -----------------------------------------------------------------------------
+seeds: [17, 42, 123, 256, 2026]
+
+# -----------------------------------------------------------------------------
+# Eğitim hiperparametreleri
+# -----------------------------------------------------------------------------
+training:
+  input_size: 224
+  channels: 3
+  normalize_mean: [0.485, 0.456, 0.406]   # ImageNet
+  normalize_std: [0.229, 0.224, 0.225]
+  batch_size: 32
+  optimizer: adamw
+  lr: 1.0e-4
+  weight_decay: 1.0e-4
+  warmup_epochs: 2
+  scheduler: cosine
+  eta_min: 1.0e-6
+  max_epochs: 50
+  early_stop_metric: val_macro_f1
+  early_stop_patience: 8
+  head_only_epochs: 5
+  loss: weighted_cross_entropy
+  augmentation:
+    horizontal_flip: 0.5
+    rotation_deg: 10
+    brightness_jitter: 0.1
+  # P6000 (Pascal): AMP fayda vermez -> kapalı (override plan-cnn-2.md §4.2)
+  mixed_precision: false
+  cudnn_deterministic: true
+  cudnn_benchmark: false
+  num_workers: 8                # 4 -> 8 (Xeon Gold 6132 üzerinde rahat)
+  pin_memory: true
+  persistent_workers: true      # workers epoch'lar arası canlı kalsın (Windows spawn maliyeti)
+  prefetch_factor: 4            # her worker 4 batch ileriden okusun (default 2)
+
+# -----------------------------------------------------------------------------
+# İstatistiksel analiz parametreleri
+# -----------------------------------------------------------------------------
+statistics:
+  shapiro_alpha: 0.05
+  bootstrap_resamples: 1000
+  multiple_comparison: holm
+
+# -----------------------------------------------------------------------------
+# Çıktı dizinleri (project root altında relatif)
+# -----------------------------------------------------------------------------
+output_dirs:
+  manifests: "cnn-experiments/manifests"
+  runs: "cnn-experiments/runs"
+  reports: "cnn-experiments/reports"
+  tables: "cnn-experiments/tables"
+  figures: "cnn-experiments/figures"

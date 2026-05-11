@@ -1,0 +1,19 @@
+{
+  "total_input": 4444,
+  "excluded_schema": 801,
+  "excluded_dedup": 2391,
+  "total_harmonized": 1252,
+  "failed_writes": 0,
+  "schema": "A",
+  "target_size": 512,
+  "apply_clahe": true,
+  "apply_hist_match": true,
+  "reference_dataset": "iq-othnccd",
+  "split_ratios": [
+    0.7,
+    0.15,
+    0.15
+  ],
+  "random_seed": 42,
+  "timestamp": "2026-04-18T23:13:09.710210"
+}

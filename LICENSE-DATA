@@ -1,0 +1,49 @@
+Creative Commons Attribution 4.0 International (CC-BY-4.0)
+
+Copyright (c) 2026 Zafer Cömert and contributors
+
+The data tables distributed in this directory tree — specifically the CSV and
+JSON files under `manifests/`, `splits/`, `hashes/`, and `logs/` — are licensed
+under the Creative Commons Attribution 4.0 International License (CC-BY-4.0).
+
+You are free to:
+
+  - Share — copy and redistribute the material in any medium or format.
+  - Adapt — remix, transform, and build upon the material for any purpose,
+    even commercially.
+
+Under the following terms:
+
+  - Attribution — You must give appropriate credit to the authors of the
+    accompanying manuscript, "Data-Centric Audit and Harmonization Framework
+    for Reproducible Lung Cancer CT Classification Across Public Datasets,"
+    provide a link to this repository, and indicate if changes were made. You
+    may do so in any reasonable manner, but not in any way that suggests the
+    licensor endorses you or your use.
+
+  - No additional restrictions — You may not apply legal terms or
+    technological measures that legally restrict others from doing anything
+    the license permits.
+
+The full legal text of the CC-BY-4.0 license is available at:
+
+    https://creativecommons.org/licenses/by/4.0/legalcode
+
+----------------------------------------------------------------------
+
+IMPORTANT — SCOPE OF THIS LICENSE
+
+This CC-BY-4.0 license applies ONLY to the derived data tables produced and
+distributed by the authors as part of this reproducibility package
+(manifests, splits, hashes, training logs, summary tables).
+
+It does NOT apply to:
+
+  - The original lung CT image datasets (chest-ct-scan, kaggle-ct,
+    IQ-OTH/NCCD, lung-cancer). These images are NOT redistributed in this
+    repository. Each source dataset is governed by its own license; obtain
+    them from their respective public release pages and comply with their
+    terms.
+
+  - The source code under `scripts/`, which is licensed separately under the
+    MIT License (see LICENSE).

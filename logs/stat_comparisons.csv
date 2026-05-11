@@ -1,0 +1,33 @@
+block,config_id,arch,metric,n,mean,sd,statistic_W,p_value,p_adj,effect_size_delta,effect_magnitude,note
+shapiro_wilk,c1,resnet50,macro_f1,5,0.8083165413277639,0.034318761828526625,0.9566434846293098,0.7844388618130825,,,,5-seed normality check
+shapiro_wilk,c1,efficientnet_b0,macro_f1,5,0.8097904823818048,0.035222000046614674,0.9815043437344432,0.9425048391613554,,,,5-seed normality check
+shapiro_wilk,c1,densenet121,macro_f1,5,0.9160059139859588,0.021901781387221698,0.894209055360287,0.378711256407673,,,,5-seed normality check
+shapiro_wilk,c2,resnet50,macro_f1,5,0.899725119770958,0.0460256870085288,0.8564179755923496,0.21567074953006504,,,,5-seed normality check
+shapiro_wilk,c2,efficientnet_b0,macro_f1,5,0.8448030484154246,0.07344585163903646,0.8155765887171083,0.10788973371914568,,,,5-seed normality check
+shapiro_wilk,c2,densenet121,macro_f1,5,0.9365623588478131,0.018203434574245773,0.8325429752562826,0.14534112680814842,,,,5-seed normality check
+shapiro_wilk,c3,resnet50,macro_f1,5,0.9490014481155835,0.03011617776344894,0.8158277708655393,0.10837811392263014,,,,5-seed normality check
+shapiro_wilk,c3,efficientnet_b0,macro_f1,5,0.9276311161557345,0.036092724152968436,0.8676085901002526,0.2568748211219897,,,,5-seed normality check
+shapiro_wilk,c3,densenet121,macro_f1,5,0.9474272893772893,0.02645736781219676,0.9306197582297789,0.6006029695379598,,,,5-seed normality check
+shapiro_wilk,c4,resnet50,macro_f1,5,0.935290694724473,0.01752152484127875,0.9278104007720884,0.5815168915739984,,,,5-seed normality check
+shapiro_wilk,c4,efficientnet_b0,macro_f1,5,0.9493057718351627,0.02379771129313128,0.8065970193218407,0.09161367245869813,,,,5-seed normality check
+shapiro_wilk,c4,densenet121,macro_f1,5,0.9394027718799352,0.019661341142183937,0.9061778011496806,0.4449655741635991,,,,5-seed normality check
+shapiro_wilk,c5,resnet50,macro_f1,5,0.9460535390875007,0.01818925706813725,0.9787037852178067,0.927568105675466,,,,5-seed normality check
+shapiro_wilk,c5,efficientnet_b0,macro_f1,5,0.9443312370456833,0.010811536731945307,0.9213693363718997,0.5388118092317554,,,,5-seed normality check
+shapiro_wilk,c5,densenet121,macro_f1,5,0.9628776083484768,0.01008666324873952,0.9223318787365011,0.5450933630015369,,,,5-seed normality check
+wilcoxon_signed_rank,c1_vs_c5,resnet50,macro_f1,5,0.8083165413277639,0.9460535390875007,0.0,0.0625,0.375,-1.0,large,"paired across 5 seeds (Holm-corrected within Wilcoxon family); mean column shows mean_a, sd column shows mean_b"
+wilcoxon_signed_rank,c1_vs_c5,efficientnet_b0,macro_f1,5,0.8097904823818048,0.9443312370456833,0.0,0.0625,0.375,-1.0,large,"paired across 5 seeds (Holm-corrected within Wilcoxon family); mean column shows mean_a, sd column shows mean_b"
+wilcoxon_signed_rank,c1_vs_c5,densenet121,macro_f1,5,0.9160059139859588,0.9628776083484768,0.0,0.0625,0.375,-1.0,large,"paired across 5 seeds (Holm-corrected within Wilcoxon family); mean column shows mean_a, sd column shows mean_b"
+wilcoxon_signed_rank,c2_vs_c5,resnet50,macro_f1,5,0.899725119770958,0.9460535390875007,0.0,0.0625,0.375,-0.76,large,"paired across 5 seeds (Holm-corrected within Wilcoxon family); mean column shows mean_a, sd column shows mean_b"
+wilcoxon_signed_rank,c2_vs_c5,efficientnet_b0,macro_f1,5,0.8448030484154246,0.9443312370456833,0.0,0.0625,0.375,-1.0,large,"paired across 5 seeds (Holm-corrected within Wilcoxon family); mean column shows mean_a, sd column shows mean_b"
+wilcoxon_signed_rank,c2_vs_c5,densenet121,macro_f1,5,0.9365623588478131,0.9628776083484768,1.0,0.125,0.375,-0.76,large,"paired across 5 seeds (Holm-corrected within Wilcoxon family); mean column shows mean_a, sd column shows mean_b"
+friedman,c1,ALL,macro_f1,5,,,7.6000000000000085,0.0223707718561655,,,,omnibus across 3 architectures (paired by seed)
+nemenyi_posthoc,c1,resnet50_vs_efficientnet_b0,macro_f1,5,,,,0.9463703911658415,,,,Nemenyi post-hoc p (no further Holm; controlled by Nemenyi)
+nemenyi_posthoc,c1,resnet50_vs_densenet121,macro_f1,5,,,,0.06888689651544067,,,,Nemenyi post-hoc p (no further Holm; controlled by Nemenyi)
+nemenyi_posthoc,c1,efficientnet_b0_vs_densenet121,macro_f1,5,,,,0.030662749794240107,,,,Nemenyi post-hoc p (no further Holm; controlled by Nemenyi)
+friedman,c2,ALL,macro_f1,5,,,5.200000000000003,0.0742735782143338,,,,omnibus across 3 architectures (paired by seed)
+friedman,c3,ALL,macro_f1,5,,,5.200000000000003,0.0742735782143338,,,,omnibus across 3 architectures (paired by seed)
+friedman,c4,ALL,macro_f1,5,,,0.4000000000000057,0.8187307530779795,,,,omnibus across 3 architectures (paired by seed)
+friedman,c5,ALL,macro_f1,5,,,8.400000000000006,0.01499557682047766,,,,omnibus across 3 architectures (paired by seed)
+nemenyi_posthoc,c5,resnet50_vs_efficientnet_b0,macro_f1,5,,,,0.6094107155483861,,,,Nemenyi post-hoc p (no further Holm; controlled by Nemenyi)
+nemenyi_posthoc,c5,resnet50_vs_densenet121,macro_f1,5,,,,0.13940464288897036,,,,Nemenyi post-hoc p (no further Holm; controlled by Nemenyi)
+nemenyi_posthoc,c5,efficientnet_b0_vs_densenet121,macro_f1,5,,,,0.012310463300787111,,,,Nemenyi post-hoc p (no further Holm; controlled by Nemenyi)

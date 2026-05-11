@@ -1,0 +1,4 @@
+assigned_split,LCLC,LUAD,LUSC,Normal
+test,28,51,39,72
+train,131,236,179,331
+valid,28,50,39,68

@@ -1,0 +1,95 @@
+{
+  "accuracy": 0.9567099567099567,
+  "macro_f1": 0.9492584388185653,
+  "macro_precision": 0.9543456764148959,
+  "macro_recall": 0.9447389212095094,
+  "macro_auc": 0.9942655674341598,
+  "per_class": {
+    "LUAD": {
+      "precision": 0.9387755102040817,
+      "sensitivity": 0.9019607843137255,
+      "specificity": 0.9833333333333333,
+      "f1": 0.92
+    },
+    "LUSC": {
+      "precision": 0.925,
+      "sensitivity": 0.9487179487179487,
+      "specificity": 0.984375,
+      "f1": 0.9367088607594937
+    },
+    "LCLC": {
+      "precision": 0.9285714285714286,
+      "sensitivity": 0.9285714285714286,
+      "specificity": 0.9901477832512315,
+      "f1": 0.9285714285714286
+    },
+    "Normal": {
+      "precision": 0.979381443298969,
+      "sensitivity": 1.0,
+      "specificity": 0.9852941176470589,
+      "f1": 0.9895833333333334
+    },
+    "Benign": {
+      "precision": 1.0,
+      "sensitivity": 0.9444444444444444,
+      "specificity": 1.0,
+      "f1": 0.9714285714285714
+    }
+  },
+  "confusion_matrix": [
+    [
+      46,
+      3,
+      1,
+      1,
+      0
+    ],
+    [
+      1,
+      37,
+      1,
+      0,
+      0
+    ],
+    [
+      2,
+      0,
+      26,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      95,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      1,
+      17
+    ]
+  ],
+  "n_test": 231,
+  "macro_f1_ci95": [
+    0.9150427891354752,
+    0.9763215493603941
+  ],
+  "best_val_macro_f1": 0.9582359126498892,
+  "best_epoch": 15,
+  "epochs_used": 16,
+  "training_time_sec": 316.1259138584137,
+  "config_id": "c4",
+  "arch": "densenet121",
+  "seed": 17,
+  "label_space": [
+    "LUAD",
+    "LUSC",
+    "LCLC",
+    "Normal",
+    "Benign"
+  ]
+}

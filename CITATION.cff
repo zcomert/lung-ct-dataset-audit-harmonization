@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "If you use this software or the accompanying data tables, please cite both the manuscript and this artifact."
+title: "Data-Centric Audit and Harmonization Framework for Reproducible Lung Cancer CT Classification Across Public Datasets"
+abstract: >-
+  Reproducibility package for the manuscript "Data-Centric Audit and
+  Harmonization Framework for Reproducible Lung Cancer CT Classification
+  Across Public Datasets." The package contains per-corpus manifests
+  (C1-C5), duplicate-cluster-controlled split indices, MD5/pHash audit
+  records, training logs for 75 runs (5 configurations x 3 architectures
+  x 5 seeds), and the audit/harmonization/training source pipelines.
+authors:
+  - family-names: "Cömert"
+    given-names: "Zafer"
+    email: "comertzafer@gmail.com"
+version: "1.0.0"
+date-released: "2026-05-11"
+license: MIT
+license-url: "https://opensource.org/licenses/MIT"
+repository-code: "https://github.com/zcomert"
+keywords:
+  - lung cancer
+  - computed tomography
+  - data harmonization
+  - reproducibility
+  - dataset audit
+  - perceptual hashing
+  - deduplication
+  - convolutional neural networks
+  - medical imaging
+identifiers:
+  - type: url
+    value: "https://github.com/zcomert"
+    description: "Author repository hub (final artifact URL to be added on submission)."

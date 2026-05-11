@@ -1,0 +1,61 @@
+{
+  "accuracy": 0.9212121212121213,
+  "macro_f1": 0.8679589552589749,
+  "macro_precision": 0.8524011299435029,
+  "macro_recall": 0.8941798941798943,
+  "macro_auc": 0.9753885093131903,
+  "per_class": {
+    "Normal": {
+      "precision": 0.9322033898305084,
+      "sensitivity": 0.873015873015873,
+      "specificity": 0.9607843137254902,
+      "f1": 0.9016393442622951
+    },
+    "Benign": {
+      "precision": 0.625,
+      "sensitivity": 0.8333333333333334,
+      "specificity": 0.9387755102040817,
+      "f1": 0.7142857142857143
+    },
+    "Malignant": {
+      "precision": 1.0,
+      "sensitivity": 0.9761904761904762,
+      "specificity": 1.0,
+      "f1": 0.9879518072289156
+    }
+  },
+  "confusion_matrix": [
+    [
+      55,
+      8,
+      0
+    ],
+    [
+      3,
+      15,
+      0
+    ],
+    [
+      1,
+      1,
+      82
+    ]
+  ],
+  "n_test": 165,
+  "macro_f1_ci95": [
+    0.7952241049230441,
+    0.928953765587535
+  ],
+  "best_val_macro_f1": 0.9714020824418771,
+  "best_epoch": 14,
+  "epochs_used": 15,
+  "training_time_sec": 200.41220355033875,
+  "config_id": "c3",
+  "arch": "efficientnet_b0",
+  "seed": 2026,
+  "label_space": [
+    "Normal",
+    "Benign",
+    "Malignant"
+  ]
+}

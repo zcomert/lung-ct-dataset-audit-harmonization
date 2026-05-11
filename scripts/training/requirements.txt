@@ -1,0 +1,27 @@
+# PyTorch CUDA 11.8 (P6000 Pascal compute 6.1 uyumlu)
+--extra-index-url https://download.pytorch.org/whl/cu118
+torch==2.4.1+cu118
+torchvision==0.19.1+cu118
+
+# Mimari kütüphanesi
+timm==1.0.11
+
+# Veri ve görüntü
+numpy==1.26.4
+pandas==2.2.3
+scikit-learn==1.5.2
+scikit-image==0.24.0
+Pillow==10.4.0
+opencv-python==4.10.0.84
+
+# İstatistik
+scipy==1.14.1
+scikit-posthocs==0.10.0
+
+# Görselleştirme
+matplotlib==3.9.2
+seaborn==0.13.2
+
+# Yardımcı
+PyYAML==6.0.2
+tqdm==4.66.5
