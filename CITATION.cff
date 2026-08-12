@@ -1,10 +1,10 @@
 cff-version: 1.2.0
 message: "If you use this software or the accompanying data tables, please cite both the manuscript and this artifact."
-title: "Data-Centric Audit and Harmonization Framework for Reproducible Lung Cancer CT Classification Across Public Datasets"
+title: "Auditing Dataset Independence and Harmonizing Public Lung Cancer CT Corpora for Reproducible AI Research"
 abstract: >-
-  Reproducibility package for the manuscript "Data-Centric Audit and
-  Harmonization Framework for Reproducible Lung Cancer CT Classification
-  Across Public Datasets." The package contains per-corpus manifests
+  Reproducibility package for the manuscript "Auditing Dataset Independence
+  and Harmonizing Public Lung Cancer CT Corpora for Reproducible AI
+  Research" (under review). The package contains per-corpus manifests
   (C1-C5), duplicate-cluster-controlled split indices, MD5/pHash audit
   records, training logs for 75 runs (5 configurations x 3 architectures
   x 5 seeds), and the audit/harmonization/training source pipelines.

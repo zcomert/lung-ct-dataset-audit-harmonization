@@ -1,11 +1,12 @@
 <h1 align="center">lung-ct-dataset-audit-harmonization</h1>
 
 <p align="center">
-  <b>Data-Centric Audit and Harmonization Framework for Reproducible<br>
-  Lung Cancer CT Classification Across Public Datasets</b>
+  <b>Auditing Dataset Independence and Harmonizing Public Lung Cancer CT<br>
+  Corpora for Reproducible AI Research</b>
 </p>
 
 <p align="center">
+  <img alt="Manuscript status: Under Review" src="https://img.shields.io/badge/manuscript-under%20review-yellow.svg">
   <img alt="License: MIT (code)" src="https://img.shields.io/badge/code-MIT-blue.svg">
   <img alt="Data: CC BY 4.0" src="https://img.shields.io/badge/data-CC%20BY%204.0-lightgrey.svg">
   <img alt="Python 3.9+" src="https://img.shields.io/badge/python-3.9%2B-blue.svg">
@@ -27,9 +28,9 @@
 
 ---
 
-This repository is the reproducibility package for the manuscript *"Data-Centric
-Audit and Harmonization Framework for Reproducible Lung Cancer CT Classification
-Across Public Datasets."* It distributes the manifests, split indices, hash
+This repository is the reproducibility package for the manuscript *"Auditing
+Dataset Independence and Harmonizing Public Lung Cancer CT Corpora for
+Reproducible AI Research"* (**under review**). It distributes the manifests, split indices, hash
 records, per-run training logs, and pipeline source code needed to audit,
 harmonize, and re-evaluate five corpus configurations (C1–C5) built from four
 public lung CT corpora. Image files are **not** included; they must be
@@ -369,15 +370,11 @@ Machine-readable metadata is in [`CITATION.cff`](CITATION.cff), which GitHub
 renders as a "Cite this repository" button.
 
 > [!NOTE]
-> **Open item, not yet resolved:** the manuscript title and single-author
-> byline currently in `CITATION.cff` ("Data-Centric Audit and Harmonization
-> Framework...", Cömert only) do not match the title and author list of the
-> manuscript actually under review at the target SCI-E journal ("Auditing
-> Dataset Independence and Harmonizing Public Lung Cancer CT Corpora for
-> Reproducible AI Research"; Çoban, Cömert, Toğaçar, Karaoğlan, Mangan,
-> Arslan Aksu, Şengür). `CITATION.cff` should be updated to match the
-> submitted manuscript once the executor confirms the final title and author
-> order.
+> **Open item, not yet resolved:** `CITATION.cff` currently lists Cömert as
+> sole author, but the manuscript under review lists seven authors (Çoban,
+> Cömert, Toğaçar, Karaoğlan, Mangan, Arslan Aksu, Şengür). `CITATION.cff`
+> should be updated to the full author list once the executor confirms the
+> final author order.
 
 ## Licensing
 
